@@ -85,7 +85,7 @@ class GroupsStudent extends Component {
           const promises = [dispatch(fetchUser(userId, { allowReload: true }))];
           const sisIds = getAllSisIds(values);
           if (sisIds && sisIds.length > 0) {
-            promises.push(dispatch(fetchStudentGroups()));
+            promises.push(dispatch(fetchStudentGroups(sisIds)));
           }
           return Promise.all(promises);
         });
