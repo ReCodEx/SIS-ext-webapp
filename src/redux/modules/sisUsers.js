@@ -8,13 +8,16 @@ import factory, {
   defaultNeedsRefetching,
   createRecord,
   resourceStatus,
+  createActionsWithPostfixes,
 } from '../helpers/resourceManager';
 import { defaultSelectorFactory } from '../helpers/resourceManager/utils.js';
 import { createApiAction } from '../middleware/apiMiddleware.js';
 
 import { additionalActionTypes as userActionTypes } from './users.js';
 
-export const additionalActionTypes = {};
+export const additionalActionTypes = {
+  ...createActionsWithPostfixes('EMAIL', 'siscodex/sisUsers'),
+};
 
 const resourceName = 'sisUsers';
 const apiEndpointFactory = id => `/users/${id}/sisuser`;
@@ -56,6 +59,15 @@ export const fetchSisUserIfNeeded =
         });
   };
 
+export const selectSisUserEmail = (id, email) =>
+  createApiAction({
+    type: additionalActionTypes.EMAIL,
+    endpoint: `/users/${id}/email`,
+    method: 'POST',
+    meta: { id },
+    body: { email },
+  });
+
 const reducer = handleActions(
   Object.assign({}, reduceActions, {
     [userActionTypes.SYNC_FULFILLED]: (state, { payload: { sisUser }, meta: { id } }) =>
@@ -63,6 +75,12 @@ const reducer = handleActions(
         ['resources', id],
         createRecord({ state: resourceStatus.FULFILLED, data: { sisUser, updated: false, failed: false } })
       ),
+
+    [additionalActionTypes.EMAIL_PENDING]: (state, { meta: { id } }) =>
+      state.setIn(['resources', id, 'state'], resourceStatus.RELOADING),
+
+    [additionalActionTypes.EMAIL_FULFILLED]: (state, { payload: { sisUser }, meta: { id } }) =>
+      state.setIn(['resources', id], createRecord({ state: resourceStatus.FULFILLED, data: { sisUser } })),
   }),
   initialState
 );
