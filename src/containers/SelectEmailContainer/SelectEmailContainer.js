@@ -2,14 +2,16 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import ImmutablePropTypes from 'react-immutable-proptypes';
 import { connect } from 'react-redux';
+import { FormattedMessage } from 'react-intl';
 
 import Icon, { LoadingIcon } from '../../components/icons';
 import { loggedInSisUserSelector } from '../../redux/selectors/sisUsers.js';
 import { selectSisUserEmail } from '../../redux/modules/sisUsers.js';
-import { isLoading } from '../../redux/helpers/resourceManager';
+import { getJsData, isLoading } from '../../redux/helpers/resourceManager';
 
 const SelectEmailContainer = ({ id, email, allEmails, loggedInSisUser, selectSisUserEmail }) => {
   const loading = isLoading(loggedInSisUser);
+  const emailFailed = Boolean(getJsData(loggedInSisUser)?.emailFailed);
 
   if (!allEmails || allEmails.length < 2) {
     return loading ? <LoadingIcon /> : email;
@@ -34,6 +36,16 @@ const SelectEmailContainer = ({ id, email, allEmails, loggedInSisUser, selectSis
           {e}
         </div>
       ))}
+
+      {emailFailed && (
+        <div className="mt-1">
+          <Icon icon="triangle-exclamation" className="text-danger" gapRight />
+          <FormattedMessage
+            id="app.selectEmailContainer.emailFailed"
+            defaultMessage="Changing primary email for synchronization failed. Please, reload the page and try again."
+          />
+        </div>
+      )}
     </>
   );
 };

@@ -188,6 +188,7 @@
   "app.roles.supervisorStudents": "Supervisor-students",
   "app.roles.supervisors": "Supervisors",
   "app.roles.supervisorsEmpowered": "Empowered Supervisors",
+  "app.selectEmailContainer.emailFailed": "Changing primary email for synchronization failed. Please, reload the page and try again.",
   "app.sidebar.menu.groupsStudent": "Join Groups",
   "app.sidebar.menu.groupsSuperadmin": "Group Management",
   "app.sidebar.menu.groupsTeacher": "Create Groups",

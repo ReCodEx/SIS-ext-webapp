@@ -77,10 +77,17 @@ const reducer = handleActions(
       ),
 
     [additionalActionTypes.EMAIL_PENDING]: (state, { meta: { id } }) =>
-      state.setIn(['resources', id, 'state'], resourceStatus.RELOADING),
+      state
+        .setIn(['resources', id, 'state'], resourceStatus.RELOADING)
+        .deleteIn(['resources', id, 'data', 'emailFailed']),
 
     [additionalActionTypes.EMAIL_FULFILLED]: (state, { payload: { sisUser }, meta: { id } }) =>
       state.setIn(['resources', id], createRecord({ state: resourceStatus.FULFILLED, data: { sisUser } })),
+
+    [additionalActionTypes.EMAIL_REJECTED]: (state, { meta: { id }, payload }) =>
+      state
+        .setIn(['resources', id, 'state'], resourceStatus.FULFILLED)
+        .setIn(['resources', id, 'data', 'emailFailed'], payload || true),
   }),
   initialState
 );
