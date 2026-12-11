@@ -11,6 +11,8 @@ import Box from '../../components/widgets/Box';
 import DateTime from '../../components/widgets/DateTime';
 import Button, { TheButtonGroup } from '../../components/widgets/TheButton';
 import Icon, { LoadingIcon, RefreshIcon, UserProfileIcon, WarningIcon } from '../../components/icons';
+import SelectionEmailContainer from '../../containers/SelectEmailContainer/SelectEmailContainer.js';
+
 import { fetchUserIfNeeded, syncUser, syncUserReset } from '../../redux/modules/users.js';
 import { fetchSisUser, fetchSisUserIfNeeded } from '../../redux/modules/sisUsers.js';
 import {
@@ -57,6 +59,9 @@ const comparedProperties = [
     id: 'email',
     key: ['email'],
     caption: <FormattedMessage id="app.user.diffBox.email" defaultMessage="Email" />,
+    sisRender: sisUserData => (
+      <SelectionEmailContainer email={sisUserData?.email} allEmails={sisUserData?.allEmails || []} />
+    ),
   },
 ];
 
@@ -175,7 +180,7 @@ class User extends Component {
                 </thead>
 
                 <tbody>
-                  {comparedProperties.map(({ id, key, sisKey, caption }) => (
+                  {comparedProperties.map(({ id, key, sisKey, caption, sisRender }) => (
                     <tr key={id} className={diffIndex[id] ? 'table-warning' : ''}>
                       <th className="text-nowrap">{caption}:</th>
                       <td className="border-end-0">{safeGet(user, key)}</td>
@@ -185,7 +190,7 @@ class User extends Component {
                       <td className="border-start-0">
                         {sisUserData ? (
                           <>
-                            {safeGet(sisUserData, sisKey || key)}
+                            {sisRender ? sisRender(sisUserData) : safeGet(sisUserData, sisKey || key)}
                             {isLoading(loggedInSisUser) && <LoadingIcon gapLeft />}
                           </>
                         ) : isLoading(loggedInSisUser) ? (
