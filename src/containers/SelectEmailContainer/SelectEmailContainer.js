@@ -1,35 +1,56 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import ImmutablePropTypes from 'react-immutable-proptypes';
 import { connect } from 'react-redux';
 
-import Icon from '../../components/icons';
-import { loggedInUserSelector } from '../../redux/selectors/users.js';
-import { logout } from '../../redux/modules/auth.js';
+import Icon, { LoadingIcon } from '../../components/icons';
+import { loggedInSisUserSelector } from '../../redux/selectors/sisUsers.js';
+import { selectSisUserEmail } from '../../redux/modules/sisUsers.js';
+import { isLoading } from '../../redux/helpers/resourceManager';
 
-const SelectEmailContainer = ({ email, allEmails }) =>
-  !allEmails || allEmails.length < 2 ? (
-    email
-  ) : (
+const SelectEmailContainer = ({ id, email, allEmails, loggedInSisUser, selectSisUserEmail }) => {
+  const loading = isLoading(loggedInSisUser);
+
+  if (!allEmails || allEmails.length < 2) {
+    return loading ? <LoadingIcon /> : email;
+  }
+
+  return (
     <>
       {allEmails.map(e => (
-        <div key={e} className={e === email ? 'fw-bold' : 'timid clickable'}>
-          <Icon icon={e === email ? 'circle-check' : ['far', 'circle']} gapRight />
+        <div
+          key={e}
+          className={loading ? 'opacity-50' : e === email ? 'fw-bold' : 'timid clickable'}
+          onClick={!loading && e !== email ? () => selectSisUserEmail(id, e) : undefined}>
+          {loading ? (
+            <LoadingIcon gapRight />
+          ) : (
+            <Icon
+              icon={e === email ? 'circle-left' : ['far', 'circle']}
+              className={e === email ? 'text-muted' : ''}
+              gapRight
+            />
+          )}
           {e}
         </div>
       ))}
     </>
   );
+};
 
 SelectEmailContainer.propTypes = {
-  email: PropTypes.string,
+  id: PropTypes.string.isRequired,
+  email: PropTypes.string.isRequired,
   allEmails: PropTypes.arrayOf(PropTypes.string).isRequired,
+  loggedInSisUser: ImmutablePropTypes.map,
+  selectSisUserEmail: PropTypes.func.isRequired,
 };
 
 export default connect(
   state => ({
-    user: loggedInUserSelector(state),
+    loggedInSisUser: loggedInSisUserSelector(state),
   }),
   dispatch => ({
-    logout: () => dispatch(logout()),
+    selectSisUserEmail: (id, email) => dispatch(selectSisUserEmail(id, email)),
   })
 )(SelectEmailContainer);

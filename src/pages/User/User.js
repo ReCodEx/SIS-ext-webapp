@@ -59,8 +59,8 @@ const comparedProperties = [
     id: 'email',
     key: ['email'],
     caption: <FormattedMessage id="app.user.diffBox.email" defaultMessage="Email" />,
-    sisRender: sisUserData => (
-      <SelectionEmailContainer email={sisUserData?.email} allEmails={sisUserData?.allEmails || []} />
+    sisRender: (sisUserData, { id }) => (
+      <SelectionEmailContainer id={id} email={sisUserData?.email} allEmails={sisUserData?.allEmails || []} />
     ),
   },
 ];
@@ -190,8 +190,14 @@ class User extends Component {
                       <td className="border-start-0">
                         {sisUserData ? (
                           <>
-                            {sisRender ? sisRender(sisUserData) : safeGet(sisUserData, sisKey || key)}
-                            {isLoading(loggedInSisUser) && <LoadingIcon gapLeft />}
+                            {sisRender ? (
+                              sisRender(sisUserData, user)
+                            ) : (
+                              <>
+                                {safeGet(sisUserData, sisKey || key)}
+                                {isLoading(loggedInSisUser) && <LoadingIcon gapLeft />}
+                              </>
+                            )}
                           </>
                         ) : isLoading(loggedInSisUser) ? (
                           <i>
@@ -240,7 +246,7 @@ class User extends Component {
                   {(isUserSyncing || Object.values(diffIndex).some(v => v)) && (
                     <Button
                       variant={isUserSyncFailed ? 'danger' : 'success'}
-                      disabled={isUserSyncing}
+                      disabled={isUserSyncing || isLoading(loggedInSisUser)}
                       confirm={
                         diffIndex.email ? (
                           <FormattedMessage
@@ -251,7 +257,11 @@ class User extends Component {
                       }
                       confirmId="email-sync-confirm"
                       onClick={() => syncUser(user.id)}>
-                      {isUserSyncing ? <LoadingIcon gapRight /> : <Icon icon="left-long" gapRight />}
+                      {isUserSyncing || isLoading(loggedInSisUser) ? (
+                        <LoadingIcon gapRight />
+                      ) : (
+                        <Icon icon="left-long" gapRight />
+                      )}
                       <FormattedMessage
                         id="app.user.syncButton"
                         defaultMessage="Update ReCodEx profile with data from SIS"
@@ -260,12 +270,12 @@ class User extends Component {
                   )}
                   <Button
                     variant={sisUserUpdateFailed ? 'danger' : 'primary'}
-                    disabled={isLoading(loggedInSisUser)}
+                    disabled={isUserSyncing || isLoading(loggedInSisUser)}
                     onClick={() => {
                       syncReset(user.id);
                       return fetchSisUser(user.id, 0);
                     }}>
-                    {isLoading(loggedInSisUser) ? <LoadingIcon gapRight /> : <RefreshIcon gapRight />}
+                    {isUserSyncing || isLoading(loggedInSisUser) ? <LoadingIcon gapRight /> : <RefreshIcon gapRight />}
                     <FormattedMessage id="app.user.fetchSisButton" defaultMessage="Reload SIS data" />
                   </Button>
                 </TheButtonGroup>
