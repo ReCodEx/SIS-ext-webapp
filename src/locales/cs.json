@@ -188,6 +188,7 @@
   "app.roles.supervisorStudents": "Vedoucí-studenti",
   "app.roles.supervisors": "Vedoucí",
   "app.roles.supervisorsEmpowered": "Zplnomocnění vedoucí",
+  "app.selectEmailContainer.emailFailed": "Změna primárního e-mailu pro synchronizaci selhala. Prosíme, obnovte stránku a zkuste to znovu.",
   "app.sidebar.menu.groupsStudent": "Připojit ke skupinám",
   "app.sidebar.menu.groupsSuperadmin": "Správa skupin",
   "app.sidebar.menu.groupsTeacher": "Vytvořit skupiny",
