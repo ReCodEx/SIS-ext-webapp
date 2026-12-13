@@ -123,17 +123,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-builder-react-jsx@npm:^8.1.5":
-  version: 8.1.5
-  resolution: "@babel/helper-builder-react-jsx@npm:8.1.5"
-  dependencies:
-    "@babel/helper-annotate-as-pure": ^8.1.5
-  peerDependencies:
-    "@babel/core": ^8.0.0
-  checksum: 66df5bd22dcc0d45f8da8b9813c5abb46f0f89690ca79fd165db45f0b82b2ef4cc36840d3d270397c27a35d7387276d50a02593e844d65a7eefaebae1f780022
-  languageName: node
-  linkType: hard
-
 "@babel/helper-compilation-targets@npm:^8.1.5":
   version: 8.1.5
   resolution: "@babel/helper-compilation-targets@npm:8.1.5"
@@ -925,18 +914,6 @@ __metadata:
   peerDependencies:
     "@babel/core": ^8.0.0
   checksum: 59aca744a688a59a4581d47b9e7cbb201a104f3bd1c89bb3d4ab17b32a6f6348155f8272e1452c852b83b1ff580366e930dd3599fee6e1ee1f935f53df454f39
-  languageName: node
-  linkType: hard
-
-"@babel/plugin-transform-react-inline-elements@npm:^8.1.5":
-  version: 8.1.5
-  resolution: "@babel/plugin-transform-react-inline-elements@npm:8.1.5"
-  dependencies:
-    "@babel/helper-builder-react-jsx": ^8.1.5
-    "@babel/helper-plugin-utils": ^8.1.5
-  peerDependencies:
-    "@babel/core": ^8.0.0
-  checksum: 93b4bd643d351256ef68a82169b3174289323cc3b670347acac851d98c44d8ec43758b623e93d0d84557063f97dd369b7db298ad4a038f41154daf7d75fbe8be
   languageName: node
   linkType: hard
 
@@ -11317,7 +11294,6 @@ __metadata:
     "@babel/eslint-parser": ^8.1.7
     "@babel/eslint-plugin": ^8.1.5
     "@babel/node": ^8.1.5
-    "@babel/plugin-transform-react-inline-elements": ^8.1.5
     "@babel/plugin-transform-runtime": ^8.1.6
     "@babel/preset-env": ^8.1.5
     "@babel/preset-react": ^8.1.5
