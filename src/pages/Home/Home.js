@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import ImmutablePropTypes from 'react-immutable-proptypes';
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import { connect } from 'react-redux';
 import { Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
@@ -32,6 +32,7 @@ import { getReturnUrl, setReturnUrl } from '../../helpers/localStorage.js';
 import { knownLocalesNames } from '../../helpers/localizedData.js';
 import { isStudentRole, isSupervisorRole, isSuperadminRole } from '../../components/helpers/usersRoles.js';
 import withLinks from '../../helpers/withLinks.js';
+import withIntl, { withIntlProps } from '../../helpers/withIntl.js';
 
 class Home extends Component {
   state = { failed: false };
@@ -354,7 +355,7 @@ Home.propTypes = {
   loadAsync: PropTypes.func.isRequired,
   setLang: PropTypes.func.isRequired,
   login: PropTypes.func.isRequired,
-  intl: PropTypes.shape({ locale: PropTypes.string.isRequired }).isRequired,
+  intl: withIntlProps.intl,
   links: PropTypes.object.isRequired,
 };
 
@@ -370,4 +371,4 @@ export default connect(
     login: token => dispatch(login(token)),
     logout: () => dispatch(logout()),
   })
-)(injectIntl(withLinks(Home)));
+)(withIntl(withLinks(Home)));

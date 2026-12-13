@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import ImmutablePropTypes from 'react-immutable-proptypes';
 import { connect } from 'react-redux';
 import { Modal, Badge, Dropdown, ButtonGroup, Row, Col } from 'react-bootstrap';
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import { FORM_ERROR } from 'final-form';
 import { lruMemoize } from 'reselect';
 
@@ -48,6 +48,7 @@ import { getErrorMessage } from '../../locales/apiErrorMessages.js';
 import { getGroups as getGroupsHelper } from '../../components/Groups/helpers.js';
 
 import { isEmptyObject } from '../../helpers/common.js';
+import withIntl, { withIntlProps } from '../../helpers/withIntl.js';
 
 const DEFAULT_EXPIRATION = 7; // days
 
@@ -775,7 +776,7 @@ GroupsSuperadmin.propTypes = {
   createTermGroup: PropTypes.func.isRequired,
   reloadGroups: PropTypes.func.isRequired,
   setGroupArchived: PropTypes.func.isRequired,
-  intl: PropTypes.object,
+  intl: withIntlProps.intl,
 };
 
 export default connect(
@@ -797,4 +798,4 @@ export default connect(
     reloadGroups: () => dispatch(fetchAllGroups()),
     setGroupArchived: (groupId, value) => dispatch(setGroupArchived(groupId, value)),
   })
-)(injectIntl(GroupsSuperadmin));
+)(withIntl(GroupsSuperadmin));

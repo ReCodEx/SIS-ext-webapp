@@ -1,12 +1,14 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import PageContent from '../PageContent';
 import ResourceRenderer from '../../helpers/ResourceRenderer';
 import Icon, { LoadingIcon, WarningIcon } from '../../icons';
 import Callout from '../../widgets/Callout';
 import { getErrorCodeStructured, getBaseErrorMessage, getErrorMessage } from '../../../locales/apiErrorMessages.js';
+
+import withIntl, { withIntlProps } from '../../../helpers/withIntl.js';
 
 const failedIcons = {
   400: <Icon icon={['far', 'circle-xmark']} />,
@@ -128,7 +130,7 @@ Page.propTypes = {
   windowTitle: PropTypes.oneOfType([PropTypes.func, PropTypes.string, PropTypes.element]),
   icon: PropTypes.oneOfType([PropTypes.element, PropTypes.func, PropTypes.string]),
   children: PropTypes.oneOfType([PropTypes.element, PropTypes.func]),
-  intl: PropTypes.object,
+  intl: withIntlProps.intl,
 };
 
-export default injectIntl(Page);
+export default withIntl(Page);

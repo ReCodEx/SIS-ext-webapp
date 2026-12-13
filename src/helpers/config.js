@@ -2,7 +2,7 @@ import fs from 'fs';
 import { safeGet, canUseDOM } from './common.js';
 
 export const getConfigVar = name => {
-  let MY_VAR = '';
+  let MY_VAR;
   if (canUseDOM) {
     MY_VAR = safeGet(window, ['__SISCODEX_CONFIG__', name], '');
   } else {

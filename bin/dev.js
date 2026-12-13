@@ -47,6 +47,7 @@ const server = new WebpackDevServer(
     },
     hot: true,
     host: 'localhost',
+    allowedHosts: 'all',
     port: WEBPACK_DEV_SERVER_PORT,
     devMiddleware: {
       stats: { colors: true },
