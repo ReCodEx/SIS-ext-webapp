@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import ImmutablePropTypes from 'react-immutable-proptypes';
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { Badge } from 'react-bootstrap';
 
 import ResourceRenderer from '../../helpers/ResourceRenderer';
@@ -41,8 +41,8 @@ const CoursesGroupsList = ({
   bind = null,
   unbind = null,
   create = null,
-  intl: { locale },
 }) => {
+  const { locale } = useIntl();
   const [showAllState, setShowAll] = useState(false);
   const showAll = allowHiding ? showAllState : true;
 
@@ -308,7 +308,6 @@ CoursesGroupsList.propTypes = {
   bind: PropTypes.func,
   unbind: PropTypes.func,
   create: PropTypes.func,
-  intl: PropTypes.shape({ locale: PropTypes.string.isRequired }).isRequired,
 };
 
-export default injectIntl(CoursesGroupsList);
+export default CoursesGroupsList;

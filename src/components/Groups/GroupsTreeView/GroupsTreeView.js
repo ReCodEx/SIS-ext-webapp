@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { FormattedMessage, injectIntl } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 
 import GroupsTreeList from './GroupsTreeList.js';
 
@@ -21,8 +21,8 @@ const GroupsTreeView = ({
   addAttribute = null,
   removeAttribute = null,
   errors = null,
-  intl: { locale },
 }) => {
+  const { locale } = useIntl();
   const topLevelGroups = getTopLevelGroups(groups, locale, filter);
   return topLevelGroups.length === 0 ? (
     <FormattedMessage id="app.groupsTreeView.empty" defaultMessage="No groups available" />
@@ -54,7 +54,6 @@ GroupsTreeView.propTypes = {
   isExpanded: PropTypes.bool,
   addAttribute: PropTypes.func,
   removeAttribute: PropTypes.func,
-  intl: PropTypes.shape({ locale: PropTypes.string.isRequired }).isRequired,
 };
 
-export default injectIntl(GroupsTreeView);
+export default GroupsTreeView;

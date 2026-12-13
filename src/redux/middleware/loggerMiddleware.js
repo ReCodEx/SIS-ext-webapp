@@ -9,21 +9,21 @@ const middleware = (noDOM, verbose, fullException) => store => next => action =>
     logger(actionType);
   }
 
-  let res = null;
   try {
-    res = next(action);
+    const res = next(action);
+
+    if (verbose) {
+      logger('State After Action ' + actionType);
+      logger(store.getState().groups);
+      logger('--------------------');
+    }
+
+    return res;
   } catch (e) {
     console.log('Exception thrown when processing action ' + actionType);
     if (fullException) console.error(e);
     throw e;
   }
-  if (verbose) {
-    logger('State After Action ' + actionType);
-    logger(store.getState().groups);
-    logger('--------------------');
-  }
-
-  return res;
 };
 
 export default middleware;
