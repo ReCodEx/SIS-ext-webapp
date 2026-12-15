@@ -30,6 +30,7 @@ import { getGroups } from '../../redux/selectors/groups.js';
 import { termsSelector } from '../../redux/selectors/terms.js';
 import { loggedInUserSelector } from '../../redux/selectors/users.js';
 import { isReady } from '../../redux/helpers/resourceManager';
+import { isAbortError } from '../../redux/helpers/api/tools.js';
 
 const DEFAULT_EXPIRATION = 7; // days
 
@@ -78,7 +79,10 @@ class GroupsStudent extends Component {
             .filter(term => term.studentsFrom <= now && term.studentsUntil >= now)
             .map(term =>
               dispatch(fetchStudentCourses(term.year, term.term, expiration)).catch(
-                () => dispatch(fetchStudentCourses(term.year, term.term)) // fallback (no expiration = from cache only)
+                err =>
+                  isAbortError(err)
+                    ? Promise.reject(err) // the user navigated away, no fallback
+                    : dispatch(fetchStudentCourses(term.year, term.term)) // fallback (no expiration = from cache only)
               )
             )
         ).then(values => {
