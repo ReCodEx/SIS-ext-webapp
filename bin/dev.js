@@ -46,6 +46,9 @@ const server = new WebpackDevServer(
       directory: path.join(__dirname, '..', 'public'),
     },
     hot: true,
+    // the bundle is loaded cross-origin (with crossorigin attribute), so the browser does not mute its errors
+    // (otherwise window 'error' events carry no details and 'unhandledrejection' events are not fired at all)
+    headers: { 'Access-Control-Allow-Origin': '*' },
     host: 'localhost',
     allowedHosts: 'all',
     port: WEBPACK_DEV_SERVER_PORT,

@@ -113,6 +113,13 @@ export const abortAllPendingRequests = () => {
   requestAbortController = canUseDOM && 'AbortController' in window ? new window.AbortController() : null;
 };
 
+/**
+ * Check whether an error (rejection reason) was caused by aborting the request (abortAllPendingRequests).
+ * @param {*} err
+ * @returns {boolean}
+ */
+export const isAbortError = err => Boolean(err && err.name === 'AbortError');
+
 export const getHeaders = (headers, accessToken, skipContentType) => {
   const usedHeaders = skipContentType ? headers : { 'Content-Type': 'application/json', ...headers };
   if (accessToken) {
@@ -179,11 +186,15 @@ export const createApiCallPromise = (
  */
 const detectUnreachableServer = (err, dispatch) => {
   canUseDOM && dispatch(completedFetchOperation());
-  if (err.message && err.message === 'Failed to fetch') {
-    dispatch(addNotification('The API server is unreachable. Please check your Internet connection.', false));
-  } else {
-    throw err;
+  // fetch() rejects with TypeError on network failures (the message differs between browsers),
+  // aborted requests reject with DOMException (AbortError) and are passed through untouched
+  if (err instanceof TypeError) {
+    dispatch &&
+      dispatch(addNotification('The API server is unreachable. Please check your Internet connection.', false));
+    // plain object (same shape as API errors) -- expected failure, not reported as a crash
+    throw { message: 'The API server is unreachable.', code: 'unreachable' };
   }
+  throw err;
 };
 
 /**
@@ -200,7 +211,7 @@ const processResponse = (call, dispatch) =>
       }
 
       const contentType = res.headers.get('content-type');
-      if (contentType.includes('json')) {
+      if (contentType && contentType.includes('json')) {
         return res.json();
       }
 
