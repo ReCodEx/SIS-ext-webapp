@@ -11,7 +11,7 @@ import { getToken } from './redux/middleware/authMiddleware.js';
 import { getLang } from './redux/middleware/langMiddleware.js';
 import { loggedInUserIdSelector } from './redux/selectors/auth.js';
 import { reportError } from './helpers/errorReporting.js';
-import { isAbortError } from './redux/helpers/api/tools.js';
+import { isAbortError, isUnreachableError } from './redux/helpers/api/tools.js';
 import App from './containers/App/index.js';
 
 import 'admin-lte/dist/js/adminlte.js';
@@ -58,8 +58,9 @@ window.addEventListener('error', event => {
 // rejected promises nobody handled (thunks, async handlers, ...)
 window.addEventListener('unhandledrejection', event => {
   const reason = event.reason;
-  // API calls reject with plain objects or Response instances (expected failures), aborted requests are not errors
-  if (reason instanceof Error && !isAbortError(reason)) {
+  // API calls reject with plain objects or Response instances (expected failures), aborted requests are not errors,
+  // and an unreachable server is a network problem (already shown to the user), not a crash
+  if (reason instanceof Error && !isAbortError(reason) && !isUnreachableError(reason)) {
     reportError(reason, { userId: getUserId(), source: 'window.unhandledrejection' });
   }
 });
