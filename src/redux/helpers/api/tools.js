@@ -120,6 +120,9 @@ export const abortAllPendingRequests = () => {
  */
 export const isAbortError = err => Boolean(err && err.name === 'AbortError');
 
+const UNREACHABLE_ERROR_CODE = 'unreachable';
+export const isUnreachableError = err => Boolean(err && err.code === UNREACHABLE_ERROR_CODE);
+
 export const getHeaders = (headers, accessToken, skipContentType) => {
   const usedHeaders = skipContentType ? headers : { 'Content-Type': 'application/json', ...headers };
   if (accessToken) {
@@ -191,8 +194,8 @@ const detectUnreachableServer = (err, dispatch) => {
   if (err instanceof TypeError) {
     dispatch &&
       dispatch(addNotification('The API server is unreachable. Please check your Internet connection.', false));
-    // plain object (same shape as API errors) -- expected failure, not reported as a crash
-    throw { message: 'The API server is unreachable.', code: 'unreachable' };
+    // carries code like API errors -- expected failure, not reported as a crash (see isUnreachableError)
+    throw Object.assign(new Error('The API server is unreachable.'), { code: UNREACHABLE_ERROR_CODE });
   }
   throw err;
 };

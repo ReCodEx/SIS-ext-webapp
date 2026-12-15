@@ -94,7 +94,6 @@ export const reportError = (error, { userId = null, componentStack = null, actio
       viewport: canUseDOM ? `${window.innerWidth}x${window.innerHeight}` : null,
     };
 
-    console.log('Sending error report:', report);
     if (typeof fetch === 'function') {
       // keepalive lets the request outlive the page (e.g., when the user reloads after the crash)
       fetch(`${API_BASE}/frontend-error`, {
